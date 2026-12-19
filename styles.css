@@ -65,6 +65,12 @@
   --theme-border: #FDA4AF;
   --theme-hl: rgba(190, 18, 60, 0.18);
 }
+.theme-M7 {
+  --theme-primary: #0369A1;
+  --theme-soft: #F0F9FF;
+  --theme-border: #7DD3FC;
+  --theme-hl: rgba(3, 105, 161, 0.18);
+}
 
 /* Nutrition Themes (N1 - N5) */
 .theme-N1 {
