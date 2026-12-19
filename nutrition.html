@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飲食營養與運動補劑心智圖卡｜Fitness Muscle &amp; Nutrition Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#15803D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="visuals.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="飲食營養圖卡工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🏋️ 肌群訓練</a>
+          <a class="nav-link-btn active-page" href="nutrition.html">🥗 飲食營養</a>
+          <a class="nav-link-btn" href="programs.html">📋 實戰課表</a>
+          <a class="nav-link-btn" href="reference.html">🧮 TDEE 與速查</a>
+        </div>
+
+        <div class="toolbar-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋營養、補劑、外食（如：蛋白質、TDEE、肌酸、超商）..." aria-label="搜尋飲食營養圖卡" />
+          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
+          <div class="export-group">
+            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出 PNG</button>
+            <div id="exportMenu" class="export-menu" role="menu">
+              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟自測遮罩：將匯出空白記憶卡</div>
+              <button class="export-menu-item" data-export-mode="current" type="button">
+                <span>🖼️ 只匯出目前視圖</span>
+                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="full" type="button">
+                <span>📚 匯出完整圖卡</span>
+                <span class="export-menu-sub">展開心智圖＋全部視覺分頁直式拼圖</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="story" type="button">
+                <span>📱 社群營養限動卡（9:16）</span>
+                <span class="export-menu-sub">1080×1920 IG / Threads 精選卡</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-card" type="button">
+                <span>🃏 匯出本卡 Anki (.tsv)</span>
+                <span class="export-menu-sub">單卡飲食重點匯入 Anki 牌組</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-level" type="button">
+                <span>🗂 匯出本分類 Anki (.tsv)</span>
+                <span class="export-menu-sub">匯出目前篩選主題全部重點</span>
+              </button>
+            </div>
+          </div>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="飲食營養主題篩選">
+        <span class="species-row-label">🥗 營養主題：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部（12）</button>
+        <button class="level-tab" data-level="N1" type="button">⚖️ 熱量與巨量</button>
+        <button class="level-tab" data-level="N2" type="button">⏱️ 補給與飲水</button>
+        <button class="level-tab" data-level="N3" type="button">🍱 外食與備餐</button>
+        <button class="level-tab" data-level="N4" type="button">💊 運動補劑</button>
+        <button class="level-tab" data-level="N5" type="button">🌙 恢復與卡關</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>🥗 <strong>健身飲食與運動營養圖鑑：</strong>建議量係以<strong>一般健康成年人</strong>之實證運動營養指南（ISSN / ACSM）整理；若有腎臟疾病、糖尿病、痛風或懷孕哺乳期，請先諮詢臨床醫師與營養師調整攝取比例。</span>
+  </div>
+
+  <div class="card-nav-strip">
+    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
+    <select id="cardSelect" class="nav-select" aria-label="選擇飲食營養圖卡"></select>
+    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
+  </div>
+
+  <main class="stage" id="cardStage"></main>
+
+  <script>window.APP_MODE = "nutrition";</script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="data/nutrition_cards.js?v=20261219-1"></script>
+  <script src="data/visuals_overlay.js?v=20261219-1"></script>
+  <script src="visuals.js?v=20261219-1"></script>
+  <script src="app.js?v=20261219-1"></script>
+  <script src="site_ux.js?v=20261219-1"></script>
+</body>
+</html>

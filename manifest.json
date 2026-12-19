@@ -1,0 +1,17 @@
+{
+  "name": "健身肌群訓練與飲食營養圖卡",
+  "short_name": "健身營養圖卡",
+  "description": "純靜態健身 6 大肌群解剖訓練、飲食巨量營養、台灣外食紅綠燈、實證補劑與 TDEE 計算機離線 PWA。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#C2410C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

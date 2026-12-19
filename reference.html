@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDEE 計算機與台灣外食蛋白速查表｜Fitness Muscle &amp; Nutrition Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#C2410C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <style>
+    .ref-stage { max-width: 1020px; margin: 16px auto 56px; padding: 0 14px; display: flex; flex-direction: column; gap: 22px; }
+    .ref-card { background: var(--bg-card); border: 1.5px solid #CBD5E1; border-radius: 18px; padding: 20px 22px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
+    html.dark-mode .ref-card { background: #1E293B; border-color: #334155; }
+    .ref-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .ref-title { font-size: 19px; font-weight: 900; color: var(--text-main); }
+    .ref-sub { font-size: 13px; color: var(--text-sub); }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .calc-field { display: flex; flex-direction: column; gap: 5px; }
+    .calc-field label { font-size: 12.5px; font-weight: 800; color: var(--text-sub); }
+    .calc-field input, .calc-field select { padding: 9px 11px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: var(--bg-app); color: var(--text-main); font-size: 14px; font-weight: 700; font-family: inherit; }
+    html.dark-mode .calc-field input, html.dark-mode .calc-field select { background: #0F172A; border-color: #475569; color: #F8FAFC; }
+    .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 14px; }
+    .res-box { background: var(--note-bg); border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 13px 14px; text-align: center; }
+    html.dark-mode .res-box { background: #0F172A; border-color: #334155; }
+    .res-box.primary { background: #FFF7ED; border-color: #FDBA74; }
+    html.dark-mode .res-box.primary { background: rgba(194, 65, 12, 0.22); border-color: rgba(251, 146, 60, 0.45); }
+    .res-label { font-size: 12px; font-weight: 800; color: var(--text-sub); margin-bottom: 4px; }
+    .res-val { font-size: 24px; font-weight: 900; color: #C2410C; line-height: 1.2; }
+    html.dark-mode .res-val { color: #FB923C; }
+    .res-box.green .res-val { color: #15803D; }
+    html.dark-mode .res-box.green .res-val { color: #4ADE80; }
+    .res-box.blue .res-val { color: #1D4ED8; }
+    html.dark-mode .res-box.blue .res-val { color: #60A5FA; }
+    .res-box.purple .res-val { color: #7E22CE; }
+    html.dark-mode .res-box.purple .res-val { color: #C084FC; }
+    .res-note { font-size: 11.5px; color: var(--text-kana); margin-top: 4px; }
+    .food-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .food-table-wrap { overflow-x: auto; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ref-table th, .ref-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #E2E8F0; }
+    html.dark-mode .ref-table th, html.dark-mode .ref-table td { border-color: #334155; }
+    .ref-table th { font-weight: 900; color: var(--text-sub); background: var(--note-bg); white-space: nowrap; }
+    .cat-pill { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+    .cat-pill.warn { background: #FEF2F2; color: #B91C1C; }
+    .num-cell { font-weight: 800; white-space: nowrap; }
+    .num-p { color: #15803D; }
+    html.dark-mode .num-p { color: #4ADE80; }
+    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .split-box { background: var(--note-bg); border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.55; }
+    html.dark-mode .split-box { background: #0F172A; border-color: #334155; }
+    .split-name { font-size: 15px; font-weight: 900; color: #C2410C; }
+    html.dark-mode .split-name { color: #FB923C; }
+    @media (max-width: 720px) {
+      .ref-stage { padding: 0 10px; }
+      .ref-card { padding: 15px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="速查工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🏋️ 肌群訓練</a>
+          <a class="nav-link-btn" href="nutrition.html">🥗 飲食營養</a>
+          <a class="nav-link-btn" href="programs.html">📋 實戰課表</a>
+          <a class="nav-link-btn active-page" href="reference.html">🧮 TDEE 與速查</a>
+        </div>
+        <div class="toolbar-actions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="ref-stage">
+    <!-- 1. TDEE 與三大營養素即時計算機 -->
+    <section class="ref-card" aria-labelledby="tdeeTitle">
+      <div class="ref-head">
+        <h1 class="ref-title" id="tdeeTitle">🧮 TDEE 與三大營養素即時計算機（Mifflin-St Jeor 公式）</h1>
+        <span class="ref-sub">純前端即時運算・免上傳資料・作為前兩週起點並依週均體重校正</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="cGender">性別</label>
+          <select id="cGender">
+            <option value="male" selected>男性</option>
+            <option value="female">女性</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="cAge">年齡（歲）</label>
+          <input id="cAge" type="number" min="15" max="85" value="28" />
+        </div>
+        <div class="calc-field">
+          <label for="cHeight">身高（cm）</label>
+          <input id="cHeight" type="number" min="130" max="220" value="173" />
+        </div>
+        <div class="calc-field">
+          <label for="cWeight">體重（kg）</label>
+          <input id="cWeight" type="number" min="35" max="180" step="0.5" value="70" />
+        </div>
+        <div class="calc-field">
+          <label for="cActivity">每週活動量</label>
+          <select id="cActivity">
+            <option value="1.2">久坐少動（幾乎不運動）</option>
+            <option value="1.375">輕度活動（每週 1–2 練）</option>
+            <option value="1.55" selected>中度活動（每週 3–5 練）</option>
+            <option value="1.725">高度活動（每週 6 練/勞力）</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="cGoal">體態目標</label>
+          <select id="cGoal">
+            <option value="cut" selected>🔥 溫和減脂（−400 kcal）</option>
+            <option value="recomp">⚖️ 體態重組（−100 kcal）</option>
+            <option value="maintain">🌿 體重維持（TDEE）</option>
+            <option value="bulk">💪 乾淨增肌（+250 kcal）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-results" id="calcResults"></div>
+    </section>
+
+    <!-- 2. 台灣常見食物蛋白質／熱量速查表 -->
+    <section class="ref-card" aria-labelledby="foodTitle">
+      <div class="ref-head">
+        <h2 class="ref-title" id="foodTitle">🍗 台灣常見外食／原型食物營養速查表</h2>
+        <span class="ref-sub">超商・原型肉魚・豆蛋奶・主食・外食紅燈地雷一次比對</span>
+      </div>
+
+      <div class="food-controls">
+        <input id="foodSearch" class="search-input" type="search" placeholder="搜尋食物（如：雞胸、地瓜、百頁、鮭魚、豆漿...）" style="max-width:300px;" />
+        <button class="level-tab active" data-fcat="ALL" type="button">全部</button>
+        <button class="level-tab" data-fcat="超商" type="button">🏪 超商</button>
+        <button class="level-tab" data-fcat="肉魚" type="button">🥩 肉魚海鮮</button>
+        <button class="level-tab" data-fcat="豆蛋奶" type="button">🥛 豆蛋奶</button>
+        <button class="level-tab" data-fcat="主食" type="button">🍚 主食</button>
+        <button class="level-tab" data-fcat="油脂/地雷" type="button">⚠️ 油脂/地雷</button>
+      </div>
+
+      <div class="food-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>分類</th>
+              <th>食物與份量</th>
+              <th>熱量</th>
+              <th>蛋白質</th>
+              <th>碳水</th>
+              <th>脂肪</th>
+              <th>實戰備註</th>
+            </tr>
+          </thead>
+          <tbody id="foodTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 常見訓練分化對照表 -->
+    <section class="ref-card" aria-labelledby="splitTitle">
+      <div class="ref-head">
+        <h2 class="ref-title" id="splitTitle">📅 常見重訓課表分化怎麼選？（每週 2～6 練）</h2>
+        <span class="ref-sub">沒有唯一神課表，能讓你穩定執行 6 個月不缺練的就是最好分化</span>
+      </div>
+      <div class="split-grid" id="splitGrid"></div>
+    </section>
+
+    <!-- 4. 快速 1RM 估算器 -->
+    <section class="ref-card" aria-labelledby="rmTitle">
+      <div class="ref-head">
+        <h2 class="ref-title" id="rmTitle">⚡ 1RM 最大肌力估算與目標重量換算（Epley 公式）</h2>
+        <span class="ref-sub">輸入你目前能標準做完的重量與下數，安全推算 1RM，不必冒險測極限！</span>
+      </div>
+      <div class="calc-grid" style="max-width:560px;">
+        <div class="calc-field">
+          <label for="rmWeight">目前訓練重量（kg）</label>
+          <input id="rmWeight" type="number" min="5" max="400" step="2.5" value="60" />
+        </div>
+        <div class="calc-field">
+          <label for="rmReps">標準完成次數（1–15 下）</label>
+          <input id="rmReps" type="number" min="1" max="15" value="8" />
+        </div>
+      </div>
+      <div class="calc-results" id="rmResults"></div>
+    </section>
+  </main>
+
+  <script src="data/reference_db.js?v=20261219-1"></script>
+  <script src="site_ux.js?v=20261219-1"></script>
+  <script>
+    (() => {
+      const db = window.FITNESS_REFERENCE_DB || { foods: [], splits: [] };
+
+      // 1. TDEE & Macro Calculator
+      const cGender = document.getElementById("cGender");
+      const cAge = document.getElementById("cAge");
+      const cHeight = document.getElementById("cHeight");
+      const cWeight = document.getElementById("cWeight");
+      const cActivity = document.getElementById("cActivity");
+      const cGoal = document.getElementById("cGoal");
+      const calcResults = document.getElementById("calcResults");
+
+      function updateCalc() {
+        const g = cGender.value;
+        const age = Math.max(15, Number(cAge.value) || 28);
+        const h = Math.max(130, Number(cHeight.value) || 170);
+        const w = Math.max(35, Number(cWeight.value) || 70);
+        const act = Number(cActivity.value) || 1.55;
+        const goal = cGoal.value;
+
+        const bmr = Math.round(10 * w + 6.25 * h - 5 * age + (g === "male" ? 5 : -161));
+        const tdee = Math.round(bmr * act);
+        const delta = goal === "cut" ? -400 : goal === "recomp" ? -100 : goal === "bulk" ? 250 : 0;
+        const targetKcal = Math.max(bmr, tdee + delta);
+
+        const proteinFactor = goal === "cut" || goal === "recomp" ? 2.0 : 1.8;
+        const proteinG = Math.round(w * proteinFactor);
+        const fatG = Math.round(w * 0.8);
+        const carbKcal = Math.max(200, targetKcal - proteinG * 4 - fatG * 9);
+        const carbG = Math.round(carbKcal / 4);
+        const waterMl = Math.round(w * 40);
+
+        calcResults.innerHTML = `
+          <div class="res-box primary">
+            <div class="res-label">每日建議總熱量</div>
+            <div class="res-val">${targetKcal} kcal</div>
+            <div class="res-note">BMR ${bmr} · TDEE ${tdee}</div>
+          </div>
+          <div class="res-box green">
+            <div class="res-label">蛋白質（${proteinFactor}g/kg）</div>
+            <div class="res-val">${proteinG} g</div>
+            <div class="res-note">約 3–4 餐，每餐 ${Math.round(proteinG / 3.5)}g</div>
+          </div>
+          <div class="res-box blue">
+            <div class="res-label">碳水化合物</div>
+            <div class="res-val">${carbG} g</div>
+            <div class="res-note">優先排 50% 在練前練後</div>
+          </div>
+          <div class="res-box purple">
+            <div class="res-label">優質脂肪 ＋ 飲水</div>
+            <div class="res-val">${fatG} g</div>
+            <div class="res-note">每日飲水建議 ${waterMl} ml</div>
+          </div>
+        `;
+      }
+
+      [cGender, cAge, cHeight, cWeight, cActivity, cGoal].forEach((el) => el.addEventListener("input", updateCalc));
+      updateCalc();
+
+      // 2. Food Table
+      const foodSearch = document.getElementById("foodSearch");
+      const foodTbody = document.getElementById("foodTbody");
+      const foodTabs = document.querySelectorAll("[data-fcat]");
+      let activeFoodCat = "ALL";
+
+      function renderFoods() {
+        const q = (foodSearch.value || "").trim().toLowerCase();
+        const rows = db.foods.filter((f) => {
+          if (activeFoodCat !== "ALL" && f.cat !== activeFoodCat) return false;
+          if (!q) return true;
+          return `${f.cat} ${f.name} ${f.tip}`.toLowerCase().includes(q);
+        });
+
+        foodTbody.innerHTML = rows.length
+          ? rows
+              .map(
+                (f) => `
+              <tr>
+                <td><span class="cat-pill ${f.cat === "油脂/地雷" ? "warn" : ""}">${f.cat}</span></td>
+                <td style="font-weight:700;">${f.name}</td>
+                <td class="num-cell">${f.kcal} kcal</td>
+                <td class="num-cell num-p">${f.p}g</td>
+                <td class="num-cell">${f.c}g</td>
+                <td class="num-cell">${f.f}g</td>
+                <td style="color:var(--text-sub);font-size:12.5px;">${f.tip}</td>
+              </tr>
+            `
+              )
+              .join("")
+          : `<tr><td colspan="7" style="text-align:center;color:var(--text-sub);padding:18px;">找不到符合「${q}」的食物資料</td></tr>`;
+      }
+
+      foodTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFoodCat = btn.dataset.fcat;
+          foodTabs.forEach((b) => b.classList.toggle("active", b === btn));
+          renderFoods();
+        });
+      });
+      foodSearch.addEventListener("input", renderFoods);
+      renderFoods();
+
+      // 3. Training Splits
+      const splitGrid = document.getElementById("splitGrid");
+      splitGrid.innerHTML = db.splits
+        .map(
+          (s) => `
+          <div class="split-box">
+            <div class="split-name">${s.name}</div>
+            <div><strong>建議頻率：</strong>${s.freq}</div>
+            <div><strong>適合對象：</strong>${s.fit}</div>
+            <div style="color:#15803D;"><strong>✓ 優點：</strong>${s.pros}</div>
+            <div style="color:#B45309;"><strong>△ 注意：</strong>${s.cons}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      // 4. 1RM Estimator
+      const rmWeight = document.getElementById("rmWeight");
+      const rmReps = document.getElementById("rmReps");
+      const rmResults = document.getElementById("rmResults");
+
+      function update1RM() {
+        const w = Math.max(5, Number(rmWeight.value) || 60);
+        const r = Math.min(15, Math.max(1, Number(rmReps.value) || 8));
+        const oneRm = r === 1 ? w : Math.round(w * (1 + r / 30));
+        const w85 = Math.round((oneRm * 0.85) / 2.5) * 2.5;
+        const w75 = Math.round((oneRm * 0.75) / 2.5) * 2.5;
+        const w65 = Math.round((oneRm * 0.65) / 2.5) * 2.5;
+
+        rmResults.innerHTML = `
+          <div class="res-box primary">
+            <div class="res-label">推估 1RM 最大肌力</div>
+            <div class="res-val">${oneRm} kg</div>
+            <div class="res-note">安全估算，無須冒險測極限</div>
+          </div>
+          <div class="res-box blue">
+            <div class="res-label">肌力強化（85% · 5–6下）</div>
+            <div class="res-val">${w85} kg</div>
+            <div class="res-note">主項複合力量突破</div>
+          </div>
+          <div class="res-box green">
+            <div class="res-label">肌肥大黃金（75% · 8–10下）</div>
+            <div class="res-val">${w75} kg</div>
+            <div class="res-note">90% 增肌正式組區間</div>
+          </div>
+          <div class="res-box purple">
+            <div class="res-label">耐力泵感（65% · 12–15下）</div>
+            <div class="res-val">${w65} kg</div>
+            <div class="res-note">孤立輔助與充血收尾</div>
+          </div>
+        `;
+      }
+
+      rmWeight.addEventListener("input", update1RM);
+      rmReps.addEventListener("input", update1RM);
+      update1RM();
+    })();
+  </script>
+</body>
+</html>

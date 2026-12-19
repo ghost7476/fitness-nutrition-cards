@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健身與飲食情境實戰課表拆解｜Fitness Muscle &amp; Nutrition Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#C2410C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <style>
+    .scenario-stage { max-width: 920px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+    .scenario-meta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-sub); }
+    .scenario-card { background: var(--bg-card); border-radius: 16px; border: 1.5px solid #CBD5E1; padding: 18px 20px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+    html.dark-mode .scenario-card { background: #1E293B; border-color: #334155; }
+    .scenario-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .scenario-badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+    .scenario-badge.amber { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
+    .scenario-badge.orange { background: #F0FDF4; color: #15803D; border-color: #86EFAC; }
+    .scenario-badge.rose { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; }
+    html.dark-mode .scenario-badge { background: rgba(234, 88, 12, 0.25); color: #FDBA74; border-color: rgba(251, 146, 60, 0.4); }
+    .scenario-title { font-size: 17px; font-weight: 900; color: var(--text-main); line-height: 1.4; margin-bottom: 10px; }
+    .scenario-quote { background: var(--note-bg); border-left: 4px solid #C2410C; border-radius: 8px; padding: 11px 14px; font-size: 13.8px; color: var(--text-main); margin-bottom: 12px; line-height: 1.6; }
+    .bang-btn { border: 1.5px solid #C2410C; background: #FFF7ED; color: #C2410C; font-weight: 800; font-size: 13px; padding: 6px 15px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease; }
+    .bang-btn:hover, .bang-btn.open { background: #C2410C; color: #FFFFFF; }
+    .scenario-analysis { margin-top: 12px; padding: 15px; border-radius: 12px; background: #F8FAFC; border: 1.5px dashed #CBD5E1; display: none; font-size: 13.8px; line-height: 1.65; }
+    html.dark-mode .scenario-analysis { background: #0F172A; border-color: #475569; }
+    .scenario-analysis.open { display: block; }
+    .scenario-verdict { font-weight: 900; color: #C2410C; margin-bottom: 6px; font-size: 14.5px; }
+    html.dark-mode .scenario-verdict { color: #FDBA74; }
+    .scenario-steps { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .scenario-steps li { background: var(--bg-card); border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 12px; }
+    html.dark-mode .scenario-steps li { background: #1E293B; border-color: #334155; }
+    .scenario-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .direct-pill { text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #C2410C; color: #FFFFFF; transition: opacity 0.15s; }
+    .direct-pill:hover { opacity: 0.9; }
+    .direct-pill.visual { background: #7E22CE; }
+    .direct-pill.secondary { background: #15803D; }
+    @media (max-width: 760px) {
+      .scenario-stage { padding: 0 10px; gap: 12px; }
+      .scenario-card { padding: 14px 13px; }
+      .scenario-title { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="實戰課表工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🏋️ 肌群訓練</a>
+          <a class="nav-link-btn" href="nutrition.html">🥗 飲食營養</a>
+          <a class="nav-link-btn active-page" href="programs.html">📋 實戰課表</a>
+          <a class="nav-link-btn" href="reference.html">🧮 TDEE 與速查</a>
+        </div>
+        <div class="toolbar-actions">
+          <input id="caseSearch" class="search-input" type="search" placeholder="搜尋情境（新手、推拉腿、泡芙人、肩痛、聚餐...）" aria-label="搜尋實戰課表" />
+          <button id="toggleAllBtn" class="tool-btn" type="button">📂 全部展開</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="情境分類篩選">
+        <span class="species-row-label">📋 實戰情境：</span>
+        <button class="level-tab active" data-cat="ALL" type="button">全部案例（6）</button>
+        <button class="level-tab" data-cat="beginner" type="button">🏢 新手與居家</button>
+        <button class="level-tab" data-cat="hypertrophy" type="button">💪 推拉腿增肌</button>
+        <button class="level-tab" data-cat="recomp" type="button">⚖️ 體態重組</button>
+        <button class="level-tab" data-cat="fix" type="button">🛡️ 動作排雷</button>
+        <button class="level-tab" data-cat="lifestyle" type="button">🍻 聚餐熬夜</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>📋 <strong>健身課表與飲食情境拆解：</strong>點擊每篇案例的「<strong>！展開實戰拆解</strong>」查看課表安排與飲食解法，並可一鍵直達對應的肌群／營養圖卡與 SVG 視覺分頁。</span>
+  </div>
+
+  <main class="scenario-stage">
+    <div class="scenario-meta-bar">
+      <span id="caseCount"></span>
+      <a href="reference.html" style="color:#C2410C;font-weight:800;text-decoration:none;">🧮 還沒算過熱量？去用 TDEE 與蛋白計算機 →</a>
+    </div>
+    <div id="caseList" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <script src="data/programs_data.js?v=20261219-1"></script>
+  <script src="site_ux.js?v=20261219-1"></script>
+  <script>
+    (() => {
+      const listEl = document.getElementById("caseList");
+      const countEl = document.getElementById("caseCount");
+      const searchEl = document.getElementById("caseSearch");
+      const toggleAllBtn = document.getElementById("toggleAllBtn");
+      const tabs = document.querySelectorAll(".level-tab");
+      const allCases = window.PROGRAM_CARDS || [];
+
+      let activeCat = "ALL";
+      let allExpanded = false;
+
+      function render() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const filtered = allCases.filter((item) => {
+          if (activeCat !== "ALL" && item.category !== activeCat) return false;
+          if (!q) return true;
+          const text = `${item.id} ${item.badge} ${item.title} ${item.quote} ${item.verdict} ${item.summary} ${item.steps.join(" ")}`.toLowerCase();
+          return text.includes(q);
+        });
+
+        countEl.textContent = `顯示 ${filtered.length} / ${allCases.length} 篇實戰情境案例`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty-state">找不到符合條件的實戰案例，請切換分類或試試其他關鍵字！</div>`;
+          return;
+        }
+
+        const hashId = window.location.hash.replace(/^#/, "");
+
+        listEl.innerHTML = filtered
+          .map((item) => {
+            const isOpen = allExpanded || hashId === item.id;
+            return `
+              <article class="scenario-card" id="${item.id}">
+                <div class="scenario-head">
+                  <span class="scenario-badge ${item.badgeClass || ""}">${item.badge}</span>
+                  <span style="font-size:12px;color:var(--text-kana);font-weight:700;">${item.id}</span>
+                </div>
+                <h2 class="scenario-title">${item.title}</h2>
+                <div class="scenario-quote">${item.quote}</div>
+                <button class="bang-btn ${isOpen ? "open" : ""}" type="button" data-target="${item.id}">
+                  ${isOpen ? "▲ 收合實戰拆解" : "！展開實戰拆解"}
+                </button>
+                <div class="scenario-analysis ${isOpen ? "open" : ""}" data-panel="${item.id}">
+                  <div class="scenario-verdict">🎯 ${item.verdict}</div>
+                  <div>${item.summary}</div>
+                  <ul class="scenario-steps">
+                    ${item.steps.map((s) => `<li>${s}</li>`).join("")}
+                  </ul>
+                  <div class="scenario-links">
+                    ${(item.links || [])
+                      .map(
+                        (lk) =>
+                          `<a class="direct-pill ${lk.visual ? "visual" : lk.secondary ? "secondary" : ""}" href="${lk.href}">${lk.label}</a>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".bang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const panel = listEl.querySelector(`.scenario-analysis[data-panel="${btn.dataset.target}"]`);
+            if (!panel) return;
+            const open = panel.classList.toggle("open");
+            btn.classList.toggle("open", open);
+            btn.textContent = open ? "▲ 收合實戰拆解" : "！展開實戰拆解";
+          });
+        });
+
+        if (hashId) {
+          const targetEl = document.getElementById(hashId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeCat = tab.dataset.cat;
+          tabs.forEach((t) => t.classList.toggle("active", t === tab));
+          render();
+        });
+      });
+
+      searchEl.addEventListener("input", render);
+
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        toggleAllBtn.textContent = allExpanded ? "📁 全部收合" : "📂 全部展開";
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
