@@ -90,6 +90,76 @@
     });
   }
 
+  // 5. Mobile Compact Toolbar Drawer + Dynamic Auto-Shrink on Scroll
+  const appToolbar = document.querySelector(".app-toolbar");
+  const toolbarRowTop = document.querySelector(".toolbar-row-top");
+  const pageNavGroup = document.querySelector(".page-nav-group");
+  if (appToolbar && toolbarRowTop && pageNavGroup) {
+    const mobileHeaderRow = document.createElement("div");
+    mobileHeaderRow.className = "mobile-nav-shell";
+    toolbarRowTop.insertBefore(mobileHeaderRow, pageNavGroup);
+    mobileHeaderRow.appendChild(pageNavGroup);
+
+    const mobileControls = document.createElement("div");
+    mobileControls.className = "mobile-nav-controls";
+    mobileControls.innerHTML = `
+      <button id="uxMobileSearchBtn" class="mobile-pill-btn" type="button" title="全站搜尋" aria-label="全站搜尋">🔍</button>
+      <button id="uxMobileToolsBtn" class="mobile-pill-btn" type="button" aria-expanded="false" title="展開或收合工具列">⚙️</button>
+    `;
+    mobileHeaderRow.appendChild(mobileControls);
+
+    const mobileSearchBtn = document.getElementById("uxMobileSearchBtn");
+    const mobileToolsBtn = document.getElementById("uxMobileToolsBtn");
+
+    mobileSearchBtn.addEventListener("click", openCmdk);
+    mobileToolsBtn.addEventListener("click", () => {
+      const isOpen = appToolbar.classList.toggle("mobile-tools-open");
+      mobileToolsBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      mobileToolsBtn.classList.toggle("active", isOpen);
+      if (isOpen) {
+        appToolbar.classList.remove("toolbar-compact");
+      }
+    });
+
+    let lastScrollY = window.scrollY || 0;
+    let scrollTicking = false;
+    const mobileMq = window.matchMedia("(max-width: 760px)");
+
+    function handleScroll() {
+      scrollTicking = false;
+      if (!mobileMq.matches) {
+        appToolbar.classList.remove("toolbar-compact");
+        return;
+      }
+      if (appToolbar.classList.contains("mobile-tools-open")) return;
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === "INPUT" || activeTag === "SELECT") return;
+
+      const curY = window.scrollY || 0;
+      const delta = curY - lastScrollY;
+
+      if (curY < 40) {
+        appToolbar.classList.remove("toolbar-compact");
+      } else if (delta > 10 && curY > 72) {
+        appToolbar.classList.add("toolbar-compact");
+      } else if (delta < -14) {
+        appToolbar.classList.remove("toolbar-compact");
+      }
+      lastScrollY = curY;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(handleScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
+
   // Global Command Palette (Ctrl+K)
   let indexBuilt = false;
   let searchItems = [];
