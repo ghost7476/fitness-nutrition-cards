@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-5" />
+  <link rel="stylesheet" href="styles.css?v=20261219-6" />
   <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
   <style>
     .ref-stage { max-width: 1020px; margin: 16px auto 56px; padding: 0 14px; display: flex; flex-direction: column; gap: 22px; }
@@ -55,6 +55,24 @@
     html.dark-mode .split-box { background: #0F172A; border-color: #334155; }
     .split-name { font-size: 15px; font-weight: 900; color: #C2410C; }
     html.dark-mode .split-name { color: #FB923C; }
+    .triage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .triage-opt { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #E2E8F0; background: var(--note-bg); cursor: pointer; font-size: 13px; line-height: 1.45; transition: all 0.15s ease; }
+    .triage-opt:hover { border-color: #94A3B8; }
+    .triage-opt input { margin-top: 3px; accent-color: #C2410C; transform: scale(1.1); }
+    .triage-opt.checked { border-color: #C2410C; background: #FFF7ED; }
+    .triage-opt.red.checked { border-color: #DC2626; background: #FEF2F2; }
+    html.dark-mode .triage-opt { background: #0F172A; border-color: #334155; }
+    html.dark-mode .triage-opt.checked { background: rgba(194, 65, 12, 0.22); border-color: #FB923C; }
+    html.dark-mode .triage-opt.red.checked { background: rgba(220, 38, 38, 0.24); border-color: #F87171; }
+    .triage-result { border-radius: 14px; padding: 14px 16px; border: 1.5px solid #CBD5E1; background: var(--note-bg); font-size: 13.5px; line-height: 1.6; }
+    .triage-result.green { background: #F0FDF4; border-color: #86EFAC; }
+    .triage-result.amber { background: #FFFBEB; border-color: #FCD34D; }
+    .triage-result.red { background: #FEF2F2; border-color: #FCA5A5; }
+    html.dark-mode .triage-result { background: #0F172A; border-color: #475569; }
+    .triage-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .triage-pill { text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #0369A1; color: #FFFFFF; }
+    .triage-pill.green { background: #15803D; }
+    .triage-pill.orange { background: #C2410C; }
     @media (max-width: 720px) {
       .ref-stage { padding: 0 10px; }
       .ref-card { padding: 15px 14px; }
@@ -128,6 +146,25 @@
       <div class="calc-results" id="calcResults"></div>
     </section>
 
+    <!-- 1.5. 復健疼痛紅綠燈 ＋ 長輩 30 秒肌少症自測表 -->
+    <section class="ref-card" aria-labelledby="triageTitle">
+      <div class="ref-head">
+        <h2 class="ref-title" id="triageTitle">🩺 30 秒復健紅綠燈 ＆ 長輩肌少症自我檢核</h2>
+        <span class="ref-sub">勾選符合你或長輩目前狀況的項目，立即顯示安全處置建議與對應復健圖卡</span>
+      </div>
+
+      <div class="triage-grid" id="triageGrid">
+        <label class="triage-opt red"><input type="checkbox" data-flag="red" data-tag="shoulder" /> <span><strong>🔴 紅旗：</strong>外傷後手臂完全舉不起來、無力掉手，或摸到肌肉明顯凹陷／聽到「啪」斷裂聲</span></label>
+        <label class="triage-opt red"><input type="checkbox" data-flag="red" data-tag="knee" /> <span><strong>🔴 紅旗：</strong>膝蓋突然卡死伸不直、嚴重紅腫發熱，或走路時無預警軟腳錯位</span></label>
+        <label class="triage-opt"><input type="checkbox" data-flag="shoulder" /> <span><strong>🟡 肩膀：</strong>舉手過頭 60°～120° 外側刺痛（痛弧），或晚上側睡壓到患側會痛醒</span></label>
+        <label class="triage-opt"><input type="checkbox" data-flag="knee" /> <span><strong>🟡 膝蓋：</strong>上下樓梯或蹲下時膝蓋前側痠軟緊繃，但平地行走尚可（疼痛 ≤ 3/10）</span></label>
+        <label class="triage-opt"><input type="checkbox" data-flag="tear" /> <span><strong>🟡 拉傷：</strong>運動後大腿後側／小腿／肩肌腱輕中度拉傷瘀青，正處於 1–6 週修復期</span></label>
+        <label class="triage-opt"><input type="checkbox" data-flag="sarcopenia" /> <span><strong>🟡 肌少症警訊：</strong>長輩小腿圍過細（男 &lt;34 / 女 &lt;33cm）、從椅子連續起坐 5 次超過 12 秒，或常轉不開瓶蓋</span></label>
+      </div>
+
+      <div class="triage-result green" id="triageResult"></div>
+    </section>
+
     <!-- 2. 台灣常見食物蛋白質／熱量速查表 -->
     <section class="ref-card" aria-labelledby="foodTitle">
       <div class="ref-head">
@@ -193,7 +230,7 @@
   </main>
 
   <script src="data/reference_db.js?v=20261219-1"></script>
-  <script src="site_ux.js?v=20261219-5"></script>
+  <script src="site_ux.js?v=20261219-6"></script>
   <script>
     (() => {
       const db = window.FITNESS_REFERENCE_DB || { foods: [], splits: [] };
@@ -353,6 +390,68 @@
       rmWeight.addEventListener("input", update1RM);
       rmReps.addEventListener("input", update1RM);
       update1RM();
+
+      // 5. Rehab Pain Triage & 30s Sarcopenia Self-Check
+      const triageGrid = document.getElementById("triageGrid");
+      const triageResult = document.getElementById("triageResult");
+      const triageInputs = triageGrid ? Array.from(triageGrid.querySelectorAll("input[type='checkbox']")) : [];
+
+      function updateTriage() {
+        const checked = triageInputs.filter((i) => i.checked);
+        triageInputs.forEach((i) => i.closest(".triage-opt").classList.toggle("checked", i.checked));
+
+        if (!checked.length) {
+          triageResult.className = "triage-result green";
+          triageResult.innerHTML = `
+            <strong>🟢 綠燈狀態（無明顯紅旗或退化警訊）：</strong>可安心進行正常漸進超負荷重訓，並於每次練前花 5 分鐘啟動穩定小肌群防傷！
+            <div class="triage-links">
+              <a class="triage-pill orange" href="index.html#M6/M6-02">→ 看穩定小肌群熱身卡</a>
+              <a class="triage-pill green" href="programs.html#P-01">→ 看新手一週 3 練課表</a>
+            </div>
+          `;
+          return;
+        }
+
+        const hasRed = checked.some((i) => i.dataset.flag === "red");
+        const flags = new Set(checked.map((i) => i.dataset.flag));
+        const tags = new Set(checked.map((i) => i.dataset.tag).filter(Boolean));
+        const links = [];
+
+        if (flags.has("shoulder") || tags.has("shoulder")) {
+          links.push(`<a class="triage-pill" href="index.html#M7/M7-01">🩹 肩膀肌腱復健卡</a>`);
+          links.push(`<a class="triage-pill orange" href="programs.html#P-08">📋 肩撕裂 6 週復健實戰</a>`);
+        }
+        if (flags.has("knee") || tags.has("knee")) {
+          links.push(`<a class="triage-pill" href="index.html#M7/M7-02">🩹 膝蓋關節復健卡</a>`);
+          links.push(`<a class="triage-pill green" href="nutrition.html#N4/N4-03">💊 UC-II / 關節保養品</a>`);
+        }
+        if (flags.has("tear")) {
+          links.push(`<a class="triage-pill" href="index.html#M7/M7-04?tab=timeline">⏱ 部分撕裂 4 期復健軸</a>`);
+          links.push(`<a class="triage-pill green" href="nutrition.html#N4/N4-03">💊 練前膠原＋維C 補給</a>`);
+        }
+        if (flags.has("sarcopenia")) {
+          links.push(`<a class="triage-pill" href="index.html#M7/M7-03">👴 中老年肌少症防跌卡</a>`);
+          links.push(`<a class="triage-pill green" href="nutrition.html#N4/N4-04">💊 HMB / D3+K2 護骨</a>`);
+          links.push(`<a class="triage-pill orange" href="programs.html#P-07">📋 長輩居家椅子課表</a>`);
+        }
+
+        if (hasRed) {
+          triageResult.className = "triage-result red";
+          triageResult.innerHTML = `
+            <strong>🔴 紅燈警示（立即暫停負重訓練並就醫）：</strong>您勾選的項目可能涉及<strong>肌腱完全斷裂、半月板卡鎖或韌帶急性損傷</strong>！請切勿自行推拿、猛吊單槓或硬撐訓練，優先掛號<strong>骨科或復健科</strong>安排超音波／MRI 評估，待確診後再依醫囑展開分期復健。
+            <div class="triage-links">${links.join("")}</div>
+          `;
+        } else {
+          triageResult.className = "triage-result amber";
+          triageResult.innerHTML = `
+            <strong>🟡 黃燈修復與強化建議（嚴守疼痛 ≤ 3/10 分原則）：</strong>這類狀況多數可透過<strong>「無痛等長 → 慢速離心復健」</strong>與<strong>足量蛋白／精準保養品</strong>顯著改善！切忌完全不動萎縮，也別忍痛硬扛大重量；請點選下方專屬復健圖卡逐步執行：
+            <div class="triage-links">${links.join("")}</div>
+          `;
+        }
+      }
+
+      triageInputs.forEach((i) => i.addEventListener("change", updateTriage));
+      updateTriage();
     })();
   </script>
 </body>

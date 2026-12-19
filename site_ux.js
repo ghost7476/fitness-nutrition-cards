@@ -102,11 +102,67 @@
 
     const mobileControls = document.createElement("div");
     mobileControls.className = "mobile-nav-controls";
+    const COMPACT_BRANCH_KEY = "fitness_mobile_branch_compact_v1";
+    let isBranchCompact = false;
+    try {
+      isBranchCompact = localStorage.getItem(COMPACT_BRANCH_KEY) === "1";
+    } catch {}
+    document.documentElement.classList.toggle("mobile-branch-compact", isBranchCompact);
+
+    const hasCardStage = Boolean(document.getElementById("cardStage"));
     mobileControls.innerHTML = `
+      ${hasCardStage ? `<button id="uxMobileAccordionBtn" class="mobile-pill-btn ${isBranchCompact ? "active" : ""}" type="button" title="切換精簡折疊／完整展開模式" aria-label="切換精簡折疊模式">${isBranchCompact ? "📖" : "📑"}</button>` : ""}
       <button id="uxMobileSearchBtn" class="mobile-pill-btn" type="button" title="全站搜尋" aria-label="全站搜尋">🔍</button>
       <button id="uxMobileToolsBtn" class="mobile-pill-btn" type="button" aria-expanded="false" title="展開或收合工具列">⚙️</button>
     `;
     mobileHeaderRow.appendChild(mobileControls);
+
+    const mobileAccordionBtn = document.getElementById("uxMobileAccordionBtn");
+    if (mobileAccordionBtn) {
+      mobileAccordionBtn.addEventListener("click", () => {
+        isBranchCompact = !isBranchCompact;
+        document.documentElement.classList.toggle("mobile-branch-compact", isBranchCompact);
+        mobileAccordionBtn.classList.toggle("active", isBranchCompact);
+        mobileAccordionBtn.textContent = isBranchCompact ? "📖" : "📑";
+        try {
+          localStorage.setItem(COMPACT_BRANCH_KEY, isBranchCompact ? "1" : "0");
+        } catch {}
+      });
+    }
+
+    // Collapsible / Dismissible Disclaimer Bar on Mobile
+    const disclaimerBar = document.querySelector(".med-disclaimer-bar");
+    if (disclaimerBar) {
+      const DISC_KEY = "fitness_disclaimer_dismissed_v1";
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem(DISC_KEY) === "1";
+      } catch {}
+      if (dismissed) {
+        disclaimerBar.classList.add("disclaimer-dismissed");
+      } else {
+        disclaimerBar.classList.add("disclaimer-collapsible");
+      }
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "disclaimer-close-btn";
+      closeBtn.title = "隱藏提示列";
+      closeBtn.setAttribute("aria-label", "隱藏提示列");
+      closeBtn.textContent = "✕";
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        disclaimerBar.classList.add("disclaimer-dismissed");
+        try {
+          localStorage.setItem(DISC_KEY, "1");
+        } catch {}
+      });
+      disclaimerBar.appendChild(closeBtn);
+      disclaimerBar.addEventListener("click", () => {
+        if (window.innerWidth <= 760) {
+          disclaimerBar.classList.toggle("disclaimer-expanded");
+        }
+      });
+    }
 
     const mobileSearchBtn = document.getElementById("uxMobileSearchBtn");
     const mobileToolsBtn = document.getElementById("uxMobileToolsBtn");

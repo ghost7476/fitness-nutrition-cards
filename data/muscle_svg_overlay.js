@@ -226,9 +226,9 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M7-01": {
-    image: "assets/muscles/M6-02.png",
+    image: "assets/muscles/M7-01.png",
     view: "back",
-    title: "肩膀旋轉肌袖復健定位圖",
+    title: "肩膀旋轉肌袖復健示意圖",
     region: "肩關節復健・棘上／棘下／小圓肌",
     anatomy: "旋轉肌袖四條深層肌腱緊密包覆肱骨頭，最常見棘上肌部分撕裂",
     jointAction: "鐘擺減壓 → 爬牆角度 → 等長推牆 → 0° 輕彈力帶離心外旋",
@@ -236,13 +236,33 @@ window.FITNESS_MUSCLE_MAPS = {
     caution: "嚴禁猛吊公園單槓或大甩手；若無力掉手恐為全斷須立即骨科檢查"
   },
   "M7-02": {
-    image: "assets/muscles/M4-01.jpg",
+    image: "assets/muscles/M7-02.png",
     view: "front",
-    title: "膝蓋與股四頭肌復健定位圖",
+    title: "膝蓋與股四頭肌復健示意圖",
     region: "膝關節保護・股內側肌（VMO）＋臀中肌",
     anatomy: "股四頭肌幫膝蓋承重吸震、臀中肌防止走路下蹲膝內扣",
     jointAction: "膝下壓毛巾 → 直腿抬高 → 靠牆微蹲（30°–45°）→ 低台階慢下",
     cue: "任何蹲起與階梯皆保持膝蓋對準第二三腳趾、切忌扶膝轉圈",
     caution: "若出現關節卡死伸不直、嚴重紅腫發熱或軟腳錯位請立即骨科就醫"
+  },
+  "M7-03": {
+    image: "assets/muscles/M7-03.png",
+    view: "front",
+    title: "中老年肌少症居家椅子抗阻示意圖",
+    region: "中老年抗肌少・快縮肌與防跌平衡",
+    anatomy: "股四頭肌與臀大肌是守住上下樓梯與防跌反應的核心大引擎",
+    jointAction: "靠牆餐椅起立坐下（起 1 秒、坐慢控 3 秒）＋ 扶椅提踵與單腳平衡",
+    cue: "用力時嘴巴出聲數數（1、2、3）避免憋氣衝高血壓，搭配每餐 25g 軟蛋白",
+    caution: "血壓 > 180/110、頭暈胸悶或剛術後請先暫停訓練並諮詢醫師"
+  },
+  "M7-04": {
+    image: "assets/muscles/M7-04.png",
+    view: "back",
+    title: "肌肉／肌腱部分撕裂離心復健示意圖",
+    region: "軟組織修復・PEACE & LOVE 離心重塑",
+    anatomy: "透過無痛漸進慢速離心負荷，引導新生膠原纖維沿受力方向整齊排列",
+    jointAction: "0–3 天 PEACE 保護 → 第 4 天等長啟動 → 2–6 週慢放 3 秒離心強化",
+    cue: "雙腳踮起 → 患側單腳慢放 3 秒，復健前 45 分鐘可補膠原 15g＋維C",
+    caution: "前 2 週嚴禁大力推拿、筋膜槍猛震痛點或硬拉筋扯開結痂纖維"
   }
 };

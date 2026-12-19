@@ -1585,12 +1585,66 @@ html.dark-mode .species-row-label {
     display: none !important;
   }
 
-  /* Ultra-compact Disclaimer on mobile */
+  /* Ultra-compact Collapsible Disclaimer on mobile */
   .med-disclaimer-bar {
+    position: relative;
     margin: 6px 10px 0;
-    padding: 5px 9px;
+    padding: 5px 28px 5px 10px;
     font-size: 11px;
-    line-height: 1.35;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .med-disclaimer-bar.disclaimer-collapsible > span {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .med-disclaimer-bar.disclaimer-expanded > span {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+  .med-disclaimer-bar.disclaimer-dismissed {
+    display: none !important;
+  }
+  .disclaimer-close-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 5px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* Mobile Branch Compact Accordion Mode */
+  html.mobile-branch-compact .branch-card .branch-body {
+    display: none;
+  }
+  html.mobile-branch-compact .branch-card.branch-expanded .branch-body {
+    display: flex;
+  }
+  html.mobile-branch-compact .branch-card .branch-head {
+    cursor: pointer;
+    position: relative;
+    padding-right: 28px;
+  }
+  html.mobile-branch-compact .branch-card .branch-head::after {
+    content: "▾";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  html.mobile-branch-compact .branch-card.branch-expanded .branch-head::after {
+    content: "▴";
   }
 
   /* Compact Card Nav Strip */
@@ -1677,5 +1731,61 @@ html.dark-mode .species-row-label {
   .bottom-callouts {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+}
+
+/* Desktop/Mobile Bottom Card Navigation Strip & Disclaimer Close Button */
+.disclaimer-close-btn {
+  display: none;
+}
+@media (max-width: 760px) {
+  .disclaimer-close-btn {
+    display: inline-flex;
+  }
+}
+
+.card-bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--border-dashed);
+}
+.bottom-nav-btn {
+  border: 1.5px solid var(--theme-border);
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.bottom-nav-btn:hover:not(:disabled) {
+  background: var(--theme-primary);
+  color: #FFFFFF;
+}
+.bottom-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bottom-nav-counter {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-sub);
+}
+html.dark-mode .bottom-nav-btn {
+  background: #1E293B;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+@media print {
+  .card-bottom-nav,
+  .disclaimer-close-btn {
+    display: none !important;
   }
 }

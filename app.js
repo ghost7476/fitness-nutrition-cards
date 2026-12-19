@@ -512,8 +512,14 @@
 
         <div class="card-med-footer">
           <span>🏋️ 本卡僅供一般健康族群健身訓練與飲食教育參考；若有急性關節疼痛、舊傷或慢性病飲食限制，請先諮詢物理治療師或醫師。</span>
-          <a href="reference.html" style="color:var(--theme-primary);font-weight:700;text-decoration:none;">🧮 TDEE 計算機 / 外食蛋白速查表 →</a>
+          <a href="reference.html" style="color:var(--theme-primary);font-weight:700;text-decoration:none;">🧮 TDEE 計算機 / 復健自測 →</a>
         </div>
+
+        <nav class="card-bottom-nav" aria-label="底部切卡導覽">
+          <button class="bottom-nav-btn" data-nav-dir="prev" type="button" ${state.currentIndex <= 0 ? "disabled" : ""}>← 上一張</button>
+          <span class="bottom-nav-counter">${state.currentIndex + 1} / ${filtered.length}</span>
+          <button class="bottom-nav-btn" data-nav-dir="next" type="button" ${state.currentIndex >= filtered.length - 1 ? "disabled" : ""}>下一張 →</button>
+        </nav>
       </article>
     `;
 
@@ -577,6 +583,67 @@
         }
       });
     });
+
+    // Bottom Prev/Next navigation with smooth scroll to top
+    sheet.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dir = btn.dataset.navDir;
+        if (dir === "prev" && prevBtn && !prevBtn.disabled) {
+          prevBtn.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (dir === "next" && nextBtn && !nextBtn.disabled) {
+          nextBtn.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    // Mobile branch accordion tap-to-toggle (active when compact branch mode is on)
+    sheet.querySelectorAll(".branch-head").forEach((head) => {
+      head.addEventListener("click", () => {
+        if (!document.documentElement.classList.contains("mobile-branch-compact")) return;
+        const cardEl = head.closest(".branch-card");
+        if (cardEl) cardEl.classList.toggle("branch-expanded");
+      });
+    });
+  }
+
+  // Mobile Left/Right Swipe Gesture to switch cards
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTarget = null;
+  if (stageEl) {
+    stageEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartTarget = e.target;
+      },
+      { passive: true }
+    );
+    stageEl.addEventListener(
+      "touchend",
+      (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        if (touchStartTarget && touchStartTarget.closest(".page-nav-group, .species-filter-row, .card-view-tabs, .matrix-table-wrap, table, input, select")) {
+          return;
+        }
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0 && nextBtn && !nextBtn.disabled) {
+            nextBtn.click();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (dx > 0 && prevBtn && !prevBtn.disabled) {
+            prevBtn.click();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Export handlers (PNG current / full / story + Anki TSV)
