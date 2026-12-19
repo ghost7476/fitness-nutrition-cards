@@ -1,6 +1,7 @@
 // 【特色外掛層】12 張肌群圖卡極簡人體正/背面 SVG 目標肌群高亮資料（依 card.id 動態掛載）
 window.FITNESS_MUSCLE_MAPS = {
   "M1-01": {
+    image: "assets/muscles/M1-01.jpg",
     view: "front",
     title: "胸大肌全束位置示意圖",
     region: "上肢前側・水平推主導",
@@ -20,6 +21,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M2-01": {
+    image: "assets/muscles/M2-01.png",
     view: "back",
     title: "背闊肌位置示意圖",
     region: "背部外側・垂直拉主導",
@@ -37,6 +39,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M2-02": {
+    image: "assets/muscles/M2-02.png",
     view: "back",
     title: "上背中背位置示意圖",
     region: "上背中央・水平拉主導",
@@ -55,6 +58,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M3-01": {
+    image: "assets/muscles/M3-01.jpg",
     view: "front",
     title: "三角肌三束位置示意圖",
     region: "肩關節外緣・立體南瓜肩",
@@ -72,6 +76,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M4-01": {
+    image: "assets/muscles/M4-01.jpg",
     view: "front",
     title: "股四頭肌位置示意圖",
     region: "大腿前側・膝主導深蹲",
@@ -89,6 +94,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M4-02": {
+    image: "assets/muscles/M4-02.jpg",
     view: "back",
     title: "臀大肌與臀中肌位置示意圖",
     region: "骨盆後外側・髖伸與穩定",
@@ -108,6 +114,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M4-03": {
+    image: "assets/muscles/M4-03.jpg",
     view: "back",
     title: "膕繩肌位置示意圖",
     region: "大腿後側・髖鉸鏈＋膝屈",
@@ -125,6 +132,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M4-04": {
+    image: "assets/muscles/M4-04.png",
     view: "back",
     title: "小腿三頭肌與內收肌示意圖",
     region: "小腿後側＋大腿內側",
@@ -144,6 +152,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M5-01": {
+    image: "assets/muscles/M5-01.png",
     view: "front",
     title: "肱二頭肌與肱肌位置示意圖",
     region: "上臂前側・屈肘與前臂旋後",
@@ -161,6 +170,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M5-02": {
+    image: "assets/muscles/M5-02.png",
     view: "back",
     title: "肱三頭肌位置示意圖",
     region: "上臂後側・佔手臂 2/3 圍度",
@@ -178,6 +188,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M6-01": {
+    image: "assets/muscles/M6-01.png",
     view: "front",
     title: "核心肌群 360° 示意圖",
     region: "軀幹核心・抗伸展與抗旋轉",
@@ -196,6 +207,7 @@ window.FITNESS_MUSCLE_MAPS = {
     ]
   },
   "M6-02": {
+    image: "assets/muscles/M6-02.png",
     view: "back",
     title: "穩定小肌群示意圖",
     region: "肩胛與脊柱深層・防傷保險",

@@ -1445,3 +1445,21 @@ html.dark-mode .ac-caution-pill {
     max-width: 230px;
   }
 }
+
+/* Gemini-generated Muscle Anatomy Illustrations */
+.muscle-img-col {
+  padding: 6px;
+  background: #F8FAFC;
+  border-radius: 12px;
+  overflow: hidden;
+}
+html.dark-mode .muscle-img-col {
+  background: #F1F5F9;
+}
+.muscle-anatomy-img {
+  width: 100%;
+  max-height: 205px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}

@@ -1,5 +1,5 @@
 // Fitness Muscle & Nutrition Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "fitness-nutrition-cards-pwa-v20261219-1";
+const CACHE_NAME = "fitness-nutrition-cards-pwa-v20261219-3";
 
 const CORE_ASSETS = [
   "./",
@@ -20,7 +20,19 @@ const CORE_ASSETS = [
   "./data/nutrition_cards.js",
   "./data/visuals_overlay.js",
   "./data/programs_data.js",
-  "./data/reference_db.js"
+  "./data/reference_db.js",
+  "./assets/muscles/M1-01.jpg",
+  "./assets/muscles/M2-01.png",
+  "./assets/muscles/M2-02.png",
+  "./assets/muscles/M3-01.jpg",
+  "./assets/muscles/M4-01.jpg",
+  "./assets/muscles/M4-02.jpg",
+  "./assets/muscles/M4-03.jpg",
+  "./assets/muscles/M4-04.png",
+  "./assets/muscles/M5-01.png",
+  "./assets/muscles/M5-02.png",
+  "./assets/muscles/M6-01.png",
+  "./assets/muscles/M6-02.png"
 ];
 
 self.addEventListener("install", (event) => {

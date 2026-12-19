@@ -1154,36 +1154,37 @@
   };
 
   function renderMuscleMap(mapData) {
-    if (!mapData || !MUSCLE_BODY_TEMPLATES[mapData.view]) return "";
+    if (!mapData) return "";
 
-    const zonesSvg = (mapData.zones || [])
-      .map((z) => {
-        const fill = z.secondary ? "rgba(29, 78, 216, 0.36)" : "rgba(234, 88, 12, 0.62)";
-        const stroke = z.secondary ? "#1D4ED8" : "#C2410C";
-        const shape =
-          z.shape === "rect"
+    let visualColHtml = "";
+    if (mapData.image) {
+      visualColHtml = `
+        <div class="ac-svg-col muscle-img-col">
+          <img class="muscle-anatomy-img" src="${escapeHtml(mapData.image)}" alt="${escapeHtml(mapData.title || "肌群解剖示意圖")}" loading="lazy" />
+        </div>
+      `;
+    } else if (MUSCLE_BODY_TEMPLATES[mapData.view]) {
+      const zonesSvg = (mapData.zones || [])
+        .map((z) => {
+          const fill = z.secondary ? "rgba(29, 78, 216, 0.36)" : "rgba(234, 88, 12, 0.62)";
+          const stroke = z.secondary ? "#1D4ED8" : "#C2410C";
+          return z.shape === "rect"
             ? `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="${z.rx || 5}" fill="${fill}" stroke="${stroke}" stroke-width="1.6" />`
             : `<ellipse cx="${z.cx}" cy="${z.cy}" rx="${z.rx}" ry="${z.ry}" transform="rotate(${z.rot || 0} ${z.cx} ${z.cy})" fill="${fill}" stroke="${stroke}" stroke-width="1.6" />`;
-        return shape;
-      })
-      .join("");
+        })
+        .join("");
 
-    const labelsSvg = (mapData.labels || [])
-      .map(
-        (lb) => `
-          <line x1="${lb.x1}" y1="${lb.y1}" x2="${lb.x2}" y2="${lb.y2}" class="ac-leader" />
-          <circle cx="${lb.x1}" cy="${lb.y1}" r="3" fill="#EA580C" />
-          <text x="${lb.tx}" y="${lb.ty}" text-anchor="${lb.anchor || "start"}" class="ac-pt-label">${escapeHtml(lb.text)}</text>
-        `
-      )
-      .join("");
+      const labelsSvg = (mapData.labels || [])
+        .map(
+          (lb) => `
+            <line x1="${lb.x1}" y1="${lb.y1}" x2="${lb.x2}" y2="${lb.y2}" class="ac-leader" />
+            <circle cx="${lb.x1}" cy="${lb.y1}" r="3" fill="#EA580C" />
+            <text x="${lb.tx}" y="${lb.ty}" text-anchor="${lb.anchor || "start"}" class="ac-pt-label">${escapeHtml(lb.text)}</text>
+          `
+        )
+        .join("");
 
-    const warningHtml = mapData.caution
-      ? `<div class="ac-caution-pill">⚠️ ${escapeHtml(mapData.caution)}</div>`
-      : "";
-
-    return `
-      <section class="acupoint-locator-box" aria-label="目標肌群解剖高亮示意圖">
+      visualColHtml = `
         <div class="ac-svg-col">
           <svg viewBox="0 0 260 156" role="img" aria-label="${escapeHtml(mapData.title || "肌群位置示意圖")}">
             ${MUSCLE_BODY_TEMPLATES[mapData.view]}
@@ -1191,6 +1192,18 @@
             ${labelsSvg}
           </svg>
         </div>
+      `;
+    } else {
+      return "";
+    }
+
+    const warningHtml = mapData.caution
+      ? `<div class="ac-caution-pill">⚠️ ${escapeHtml(mapData.caution)}</div>`
+      : "";
+
+    return `
+      <section class="acupoint-locator-box" aria-label="目標肌群解剖高亮示意圖">
+        ${visualColHtml}
         <div class="ac-info-col">
           <div class="ac-info-head">
             <span class="ac-info-badge">🎯 目標肌群定位</span>
