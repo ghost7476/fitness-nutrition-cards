@@ -659,6 +659,7 @@
     const card = filtered[state.currentIndex];
     const filename = `${card ? card.id : "fitness-card"}_${exportMode}.png`;
 
+    sheet.classList.add("export-capturing");
     if (exportMode === "full") {
       sheet.classList.add("export-full-mode");
       drawConnectors();
@@ -681,7 +682,7 @@
     } catch (err) {
       alert("匯出 PNG 失敗，請改用「列印 / PDF」。");
     } finally {
-      sheet.classList.remove("export-full-mode", "export-story-mode");
+      sheet.classList.remove("export-capturing", "export-full-mode", "export-story-mode");
       requestAnimationFrame(drawConnectors);
     }
   }

@@ -1783,9 +1783,22 @@ html.dark-mode .bottom-nav-btn {
   border-color: #334155;
   color: #F8FAFC;
 }
+.export-capturing .card-bottom-nav,
+.export-capturing .disclaimer-close-btn {
+  display: none !important;
+}
+.export-capturing .branch-card .branch-body {
+  display: flex !important;
+}
+.export-capturing .branch-card .branch-head::after {
+  display: none !important;
+}
 @media print {
   .card-bottom-nav,
   .disclaimer-close-btn {
     display: none !important;
+  }
+  html.mobile-branch-compact .branch-card .branch-body {
+    display: flex !important;
   }
 }
