@@ -12,20 +12,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261219-6" />
   <link rel="stylesheet" href="visuals.css?v=20261219-2" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="肌群訓練圖卡工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地｜Mindmap Learning Hub">🏠 學習基地</a>
           <a class="nav-link-btn active-page" href="index.html">🏋️ 肌群訓練</a>
           <a class="nav-link-btn" href="nutrition.html">🥗 飲食營養</a>
           <a class="nav-link-btn" href="programs.html">📋 實戰課表</a>
           <a class="nav-link-btn" href="reference.html">🧮 TDEE 與速查</a>
         </div>
-
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="肌群部位篩選">
+        <span class="species-row-label">🏋️ 肌群分區：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部（16）</button>
+        <button class="level-tab" data-level="M1" type="button">🔥 胸推</button>
+        <button class="level-tab" data-level="M2" type="button">🦅 背拉</button>
+        <button class="level-tab" data-level="M3" type="button">🛡️ 肩部</button>
+        <button class="level-tab" data-level="M4" type="button">🦵 下肢</button>
+        <button class="level-tab" data-level="M5" type="button">💪 手臂</button>
+        <button class="level-tab" data-level="M6" type="button">🧱 核心穩定</button>
+        <button class="level-tab" data-level="M7" type="button">🩹 復健與抗肌少</button>
+      </div>
         <div class="toolbar-actions">
           <input id="searchInput" class="search-input" type="search" placeholder="搜尋肌群、動作、代償（如：背闊肌、深蹲、肩夾擠）..." aria-label="搜尋肌群圖卡" />
           <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
@@ -58,18 +70,6 @@
           <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
         </div>
       </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="肌群部位篩選">
-        <span class="species-row-label">🏋️ 肌群分區：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部（16）</button>
-        <button class="level-tab" data-level="M1" type="button">🔥 胸推</button>
-        <button class="level-tab" data-level="M2" type="button">🦅 背拉</button>
-        <button class="level-tab" data-level="M3" type="button">🛡️ 肩部</button>
-        <button class="level-tab" data-level="M4" type="button">🦵 下肢</button>
-        <button class="level-tab" data-level="M5" type="button">💪 手臂</button>
-        <button class="level-tab" data-level="M6" type="button">🧱 核心穩定</button>
-        <button class="level-tab" data-level="M7" type="button">🩹 復健與抗肌少</button>
-      </div>
     </div>
   </nav>
 
@@ -92,6 +92,6 @@
   <script src="data/visuals_overlay.js?v=20261219-4"></script>
   <script src="visuals.js?v=20261219-2"></script>
   <script src="app.js?v=20261219-6"></script>
-  <script src="site_ux.js?v=20261219-6"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
 </body>
 </html>
