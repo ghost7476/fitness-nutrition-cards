@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>健身肌群訓練心智圖卡｜Fitness Muscle &amp; Nutrition Cards</title>
+  <script>
+    // 肌群訓練圖卡已移到 muscles.html；舊書籤與分享連結（index.html#M1/M1-01）自動轉過去
+    if (/^#(ALL|M[1-7])(\/|\?|$)/.test(location.hash)) {
+      location.replace("muscles.html" + location.search + location.hash);
+    }
+  </script>
+  <title>健身肌群訓練與營養心智圖卡｜Fitness Muscle &amp; Nutrition Cards</title>
+  <meta name="description" content="練對肌群、吃對營養、避開關節代償。收錄 16 張肌群訓練卡、14 張飲食營養卡、8 套實戰課表與 TDEE 計算速查。" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#C2410C" />
@@ -11,87 +18,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="visuals.css?v=20261219-2" />
   <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
+  <link rel="stylesheet" href="home.css?v=20261223-1" />
 </head>
-<body>
-  <nav class="app-toolbar" aria-label="肌群訓練圖卡工具列">
+<body class="home-page">
+  <nav class="app-toolbar" aria-label="健身肌群與營養首頁工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
         <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
-          <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地｜Mindmap Learning Hub">🏠 學習基地</a>
-          <a class="nav-link-btn active-page" href="index.html">🏋️ 肌群訓練</a>
+          <a class="nav-link-btn" href="muscles.html">🏋️ 肌群訓練</a>
           <a class="nav-link-btn" href="nutrition.html">🥗 飲食營養</a>
           <a class="nav-link-btn" href="programs.html">📋 實戰課表</a>
           <a class="nav-link-btn" href="reference.html">🧮 TDEE 與速查</a>
         </div>
       </div>
-      <div class="toolbar-sub-row">
-        <div class="species-filter-row" role="tablist" aria-label="肌群部位篩選">
-        <span class="species-row-label">🏋️ 肌群分區：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部（16）</button>
-        <button class="level-tab" data-level="M1" type="button">🔥 胸推</button>
-        <button class="level-tab" data-level="M2" type="button">🦅 背拉</button>
-        <button class="level-tab" data-level="M3" type="button">🛡️ 肩部</button>
-        <button class="level-tab" data-level="M4" type="button">🦵 下肢</button>
-        <button class="level-tab" data-level="M5" type="button">💪 手臂</button>
-        <button class="level-tab" data-level="M6" type="button">🧱 核心穩定</button>
-        <button class="level-tab" data-level="M7" type="button">🩹 復健與抗肌少</button>
-      </div>
-        <div class="toolbar-actions">
-          <input id="searchInput" class="search-input" type="search" placeholder="搜尋肌群、動作、代償（如：背闊肌、深蹲、肩夾擠）..." aria-label="搜尋肌群圖卡" />
-          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
-          <div class="export-group">
-            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出 PNG</button>
-            <div id="exportMenu" class="export-menu" role="menu">
-              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟自測遮罩：將匯出空白記憶卡</div>
-              <button class="export-menu-item" data-export-mode="current" type="button">
-                <span>🖼️ 只匯出目前視圖</span>
-                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="full" type="button">
-                <span>📚 匯出完整圖卡</span>
-                <span class="export-menu-sub">展開心智圖＋全部視覺分頁直式拼圖</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="story" type="button">
-                <span>📱 社群訓練限動卡（9:16）</span>
-                <span class="export-menu-sub">1080×1920 IG / Threads 精選卡</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="anki-card" type="button">
-                <span>🃏 匯出本卡 Anki (.tsv)</span>
-                <span class="export-menu-sub">單卡訓練重點匯入 Anki 牌組</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="anki-level" type="button">
-                <span>🗂 匯出本分類 Anki (.tsv)</span>
-                <span class="export-menu-sub">匯出目前篩選肌群全部重點</span>
-              </button>
-            </div>
-          </div>
-          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
-        </div>
-      </div>
+      <div class="toolbar-sub-row"><div class="toolbar-actions"></div></div>
     </div>
   </nav>
 
-  <div class="med-disclaimer-bar" role="note">
-    <span>🏋️ <strong>健身肌群訓練圖鑑：</strong>訓練首重<strong>關節排列、控制行程與漸進超負荷</strong>，切勿為了盲目加重量犧牲動作穩定；若出現尖銳關節刺痛或舊傷復發，請立即停練並諮詢復健科醫師或物理治療師。</span>
-  </div>
+  <main class="home">
+    <header class="home-head">
+      <h1>健身肌群與營養心智圖</h1>
+      <p>看懂發力解剖、動作避雷與增肌減脂飲食，每次進健身房更有方向。</p>
+    </header>
 
-  <div class="card-nav-strip">
-    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
-    <select id="cardSelect" class="nav-select" aria-label="選擇肌群訓練圖卡"></select>
-    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
-  </div>
+    <div class="home-top">
+      <section class="home-feature" id="homeFeature" aria-label="今日精選肌群卡" aria-live="polite"></section>
+      <section class="home-next" id="homeNext" aria-labelledby="homeNextTitle"></section>
+    </div>
 
-  <main class="stage" id="cardStage"></main>
+    <section class="home-block" aria-labelledby="homeGridTitle">
+      <h2 id="homeGridTitle">依肌群部位瀏覽</h2>
+      <ol class="home-grid" id="homeGrid"></ol>
+    </section>
 
-  <script>window.APP_MODE = "muscles";</script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <section class="home-block" aria-labelledby="homeToolsTitle">
+      <h2 id="homeToolsTitle">其他單元</h2>
+      <ul class="home-tools">
+        <li><a href="nutrition.html"><b>🥗</b><span><strong>飲食營養</strong>14 張增肌減脂、蛋白質、外食與補劑圖卡</span></a></li>
+        <li><a href="programs.html"><b>📋</b><span><strong>實戰課表</strong>8 套居家徒手、健身房分化與復健課表</span></a></li>
+        <li><a href="reference.html"><b>🧮</b><span><strong>TDEE 與速查</strong>熱量營養計算機、疼痛分流與動作速查</span></a></li>
+      </ul>
+    </section>
+  </main>
+
   <script src="data/muscle_cards.js?v=20261219-4"></script>
-  <script src="data/muscle_svg_overlay.js?v=20261219-6"></script>
-  <script src="data/visuals_overlay.js?v=20261219-4"></script>
-  <script src="visuals.js?v=20261219-2"></script>
-  <script src="app.js?v=20261219-6"></script>
-  <script src="site_ux.js?v=20261221-100"></script>
+  <script src="home.js?v=20261223-1"></script>
+  <script src="site_ux.js?v=20261223-1"></script>
 </body>
 </html>

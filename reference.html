@@ -84,8 +84,8 @@
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
         <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
-          <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地｜Mindmap Learning Hub">🏠 學習基地</a>
-          <a class="nav-link-btn" href="index.html">🏋️ 肌群訓練</a>
+          <a class="nav-link-btn home-link" href="index.html" title="回到健身肌群與營養首頁">🏠 首頁</a>
+          <a class="nav-link-btn" href="muscles.html">🏋️ 肌群訓練</a>
           <a class="nav-link-btn" href="nutrition.html">🥗 飲食營養</a>
           <a class="nav-link-btn" href="programs.html">📋 實戰課表</a>
           <a class="nav-link-btn active-page" href="reference.html">🧮 TDEE 與速查</a>
@@ -405,7 +405,7 @@
           triageResult.innerHTML = `
             <strong>🟢 綠燈狀態（無明顯紅旗或退化警訊）：</strong>可安心進行正常漸進超負荷重訓，並於每次練前花 5 分鐘啟動穩定小肌群防傷！
             <div class="triage-links">
-              <a class="triage-pill orange" href="index.html#M6/M6-02">→ 看穩定小肌群熱身卡</a>
+              <a class="triage-pill orange" href="muscles.html#M6/M6-02">→ 看穩定小肌群熱身卡</a>
               <a class="triage-pill green" href="programs.html#P-01">→ 看新手一週 3 練課表</a>
             </div>
           `;
@@ -418,19 +418,19 @@
         const links = [];
 
         if (flags.has("shoulder") || tags.has("shoulder")) {
-          links.push(`<a class="triage-pill" href="index.html#M7/M7-01">🩹 肩膀肌腱復健卡</a>`);
+          links.push(`<a class="triage-pill" href="muscles.html#M7/M7-01">🩹 肩膀肌腱復健卡</a>`);
           links.push(`<a class="triage-pill orange" href="programs.html#P-08">📋 肩撕裂 6 週復健實戰</a>`);
         }
         if (flags.has("knee") || tags.has("knee")) {
-          links.push(`<a class="triage-pill" href="index.html#M7/M7-02">🩹 膝蓋關節復健卡</a>`);
+          links.push(`<a class="triage-pill" href="muscles.html#M7/M7-02">🩹 膝蓋關節復健卡</a>`);
           links.push(`<a class="triage-pill green" href="nutrition.html#N4/N4-03">💊 UC-II / 關節保養品</a>`);
         }
         if (flags.has("tear")) {
-          links.push(`<a class="triage-pill" href="index.html#M7/M7-04?tab=timeline">⏱ 部分撕裂 4 期復健軸</a>`);
+          links.push(`<a class="triage-pill" href="muscles.html#M7/M7-04?tab=timeline">⏱ 部分撕裂 4 期復健軸</a>`);
           links.push(`<a class="triage-pill green" href="nutrition.html#N4/N4-03">💊 練前膠原＋維C 補給</a>`);
         }
         if (flags.has("sarcopenia")) {
-          links.push(`<a class="triage-pill" href="index.html#M7/M7-03">👴 中老年肌少症防跌卡</a>`);
+          links.push(`<a class="triage-pill" href="muscles.html#M7/M7-03">👴 中老年肌少症防跌卡</a>`);
           links.push(`<a class="triage-pill green" href="nutrition.html#N4/N4-04">💊 HMB / D3+K2 護骨</a>`);
           links.push(`<a class="triage-pill orange" href="programs.html#P-07">📋 長輩居家椅子課表</a>`);
         }
