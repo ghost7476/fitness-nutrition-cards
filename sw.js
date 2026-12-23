@@ -1,5 +1,5 @@
 // Fitness Muscle & Nutrition Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "fitness-nutrition-cards-pwa-v20261223-1";
+const CACHE_NAME = "fitness-nutrition-cards-pwa-v20261223-1-pwa";
 
 const CORE_ASSETS = [
   "./",
@@ -10,6 +10,8 @@ const CORE_ASSETS = [
   "./reference.html",
   "./manifest.json",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./styles.css",
   "./visuals.css",
   "./site_ux.css",
