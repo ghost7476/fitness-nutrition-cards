@@ -149,6 +149,13 @@
     `;
     mobileHeaderRow.appendChild(mobileControls);
 
+    const activeNavTab = pageNavGroup.querySelector(".nav-link-btn.active-page");
+    if (activeNavTab && window.innerWidth <= 760) {
+      requestAnimationFrame(() => {
+        activeNavTab.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+      });
+    }
+
     const mobileAccordionBtn = document.getElementById("uxMobileAccordionBtn");
     if (mobileAccordionBtn) {
       mobileAccordionBtn.addEventListener("click", () => {
